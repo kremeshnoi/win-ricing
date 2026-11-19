@@ -22,7 +22,7 @@
 |---|---|---|---|
 | `yasb/config.yaml`, `yasb/styles.css` | `%USERPROFILE%\.config\yasb\` | YASB | the top bar |
 | `terminal/settings.json` | Windows Terminal settings | Windows Terminal | WSL profile |
-| `terminal/install-helix-open.ps1`, `terminal/helix-open.vbs` | `%LOCALAPPDATA%\HelixTerminal\` | Explorer file associations | opens text files in Helix inside Optimum |
+| `terminal/install-helix-open.ps1`, `terminal/helix-open.vbs` | `%LOCALAPPDATA%\HelixTerminal\` | Explorer file associations, `Open with` on every file | opens text files in Helix inside Optimum |
 | `Dockerfile`, `Caddyfile` | — | Docker | serves `keymap.html` |
 
 ## Logon
