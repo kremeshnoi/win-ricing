@@ -65,6 +65,8 @@ function Install {
     Set-Value "$Classes\$ProgId\shell\open" 'FriendlyAppName' $AppName
     Set-Value "$Classes\$ProgId\shell\open\command" '' "wscript.exe //nologo `"$Vbs`" `"$Optimum`" `"%1`""
 
+    Set-Value "$Classes\*\OpenWithProgids" $ProgId ''
+
     Set-Value "$App\Capabilities" 'ApplicationName' $AppName
     Set-Value "$App\Capabilities" 'ApplicationDescription' 'Opens text files in Helix inside Optimum'
 
@@ -101,6 +103,11 @@ function Remove {
         }
     }
 
+    $any = $Hkcu.OpenSubKey("$Classes\*\OpenWithProgids", $true)
+    if ($null -ne $any) {
+        $any.DeleteValue($ProgId, $false)
+        $any.Close()
+    }
     $Hkcu.DeleteSubKeyTree("$Classes\$ProgId", $false)
     $Hkcu.DeleteSubKeyTree($App, $false)
     $reg = $Hkcu.OpenSubKey($Registered, $true)
