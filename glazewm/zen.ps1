@@ -11,8 +11,8 @@ $heartbeat = 5000
 $mutex = New-Object System.Threading.Mutex($false, 'GlazeWmZenSlots')
 if (-not $mutex.WaitOne(0)) { exit }
 
-$nextSignal = New-Object System.Threading.EventWaitHandle($false, 'AutoReset', 'GlazeWmZenNext')
-$prevSignal = New-Object System.Threading.EventWaitHandle($false, 'AutoReset', 'GlazeWmZenPrev')
+$nextSignal = New-Object System.Threading.Semaphore(0, 64, 'GlazeWmZenNext')
+$prevSignal = New-Object System.Threading.Semaphore(0, 64, 'GlazeWmZenPrev')
 $spaceSignal = New-Object System.Threading.EventWaitHandle($false, 'ManualReset', 'GlazeWmZenSpace')
 
 $slots = @{}
@@ -194,9 +194,7 @@ function Sync {
 }
 
 function Step($direction) {
-    $state = Get-ZenState
-    if ($state.Workspace -ne $zenWorkspace) { return }
-    Sync
+    if ($script:workspace -ne $zenWorkspace) { return }
     $ids = Get-OrderedIds
     if ($ids.Count -lt 2) { return }
 
@@ -204,7 +202,8 @@ function Step($direction) {
     if ($index -lt 0) { $index = 0 }
     $target = $ids[($index + $direction + $ids.Count) % $ids.Count]
 
-    Invoke-Wm $script:commands ('command focus --container-id ' + $target) | Out-Null
+    $response = Invoke-Wm $script:commands ('command focus --container-id ' + $target)
+    if (-not $response.success) { Sync; return }
     $script:active = $target
     Write-State
 }
@@ -238,21 +237,21 @@ while ($true) {
         }
     }
 
-    $handles = [Threading.WaitHandle[]]@(([IAsyncResult]$receive).AsyncWaitHandle, $nextSignal, $prevSignal)
+    $handles = [Threading.WaitHandle[]]@($nextSignal, $prevSignal, ([IAsyncResult]$receive).AsyncWaitHandle)
     $wait = if ($settle) { 250 } else { $heartbeat }
     $settle = $false
     $index = [Threading.WaitHandle]::WaitAny($handles, $wait)
 
     try {
         switch ($index) {
-            0 {
+            0 { Step 1 }
+            1 { Step -1 }
+            2 {
                 $result = $receive.Result
                 if ($result.MessageType -eq 'Close') { throw 'connection closed' }
                 $receive = Start-Receive
                 if ($result.EndOfMessage) { Sync; $settle = $true }
             }
-            1 { Step 1 }
-            2 { Step -1 }
             default { Sync }
         }
     }

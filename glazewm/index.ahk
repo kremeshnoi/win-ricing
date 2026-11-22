@@ -128,11 +128,11 @@ SlotSpace(name) {
 }
 
 SignalSlots(name) {
-    event := DllCall("OpenEventW", "uint", 0x0002, "int", 0, "str", name, "ptr")
-    if (!event)
+    semaphore := DllCall("OpenSemaphoreW", "uint", 0x0002, "int", 0, "str", name, "ptr")
+    if (!semaphore)
         return
-    DllCall("SetEvent", "ptr", event)
-    DllCall("CloseHandle", "ptr", event)
+    DllCall("ReleaseSemaphore", "ptr", semaphore, "int", 1, "ptr", 0)
+    DllCall("CloseHandle", "ptr", semaphore)
 }
 
 HerdrNav(cmd) {
