@@ -71,10 +71,8 @@ workspaces:
     display_name: 'docker'
   - name: '9-spotify'
     display_name: 'spotify'
-  - name: '10-discord'
-    display_name: 'discord'
-  - name: '11-telegram'
-    display_name: 'telegram'
+  - name: '10-comm'
+    display_name: 'comm'
   - name: '12-eve'
     display_name: 'eve'
   - name: '14-misc'
@@ -117,25 +115,22 @@ window_rules:
     match:
       - window_process: { regex: '(?i)^obsidian$' }
         window_class: { equals: 'Chrome_WidgetWin_1' }
-  - commands: ['move --workspace 11-telegram']
+  - commands: ['move --workspace 10-comm']
     on: ['manage']
     match:
-      - window_process: { regex: '(?i)^telegram$' }
-  - commands: ['focus --workspace 11-telegram']
+      - window_process: { regex: '(?i)^(telegram|discord|signal|whatsapp(\.root)?)$' }
+  - commands: ['focus --workspace 10-comm']
     on: ['manage']
     match:
       - window_process: { regex: '(?i)^telegram$' }
         window_class: { regex: '^Qt\d+QWindowIcon$' }
-  - commands: ['move --workspace 10-discord']
-    on: ['manage']
-    match:
-      - window_process: { regex: '(?i)^discord$' }
-  - commands: ['focus --workspace 10-discord']
-    on: ['manage']
-    match:
       - window_process: { regex: '(?i)^discord$' }
         window_class: { equals: 'Chrome_WidgetWin_1' }
         window_title: { not_regex: '(?i)updater' }
+      - window_process: { regex: '(?i)^signal$' }
+        window_class: { equals: 'Chrome_WidgetWin_1' }
+      - window_process: { regex: '(?i)^whatsapp(\.root)?$' }
+        window_class: { equals: 'WinUIDesktopWin32WindowClass' }
   - commands: ['set-tiling', 'move --workspace 9-spotify']
     on: ['manage']
     match:
@@ -177,7 +172,7 @@ window_rules:
   - commands: ['move --workspace 14-misc']
     on: ['manage']
     match:
-      - window_process: &misc { not_regex: '(?i)^(windowsterminal|optimum|zen|obsidian|telegram|discord|spotify|exefile|systemsettings|taskmgr|mmc|regedit|resmon|msinfo32|docker desktop|zebar|snippingtool|screenclippinghost|screensketch|textinputhost|shellexperiencehost|searchhost|searchapp|startmenuexperiencehost|lockapp)$' }
+      - window_process: &misc { not_regex: '(?i)^(windowsterminal|optimum|zen|obsidian|telegram|discord|signal|whatsapp|whatsapp\.root|spotify|exefile|systemsettings|taskmgr|mmc|regedit|resmon|msinfo32|docker desktop|zebar|snippingtool|screenclippinghost|screensketch|textinputhost|shellexperiencehost|searchhost|searchapp|startmenuexperiencehost|lockapp)$' }
 
 binding_modes:
   - name: 'resize'
@@ -209,9 +204,7 @@ keybindings:
     bindings: ['ctrl+shift+c']
   - commands: ['focus --workspace 9-spotify']
     bindings: ['ctrl+shift+s']
-  - commands: ['focus --workspace 10-discord']
-    bindings: ['ctrl+shift+x']
-  - commands: ['focus --workspace 11-telegram']
+  - commands: ['focus --workspace 10-comm']
     bindings: ['ctrl+shift+m']
   - commands: ['focus --workspace 12-eve']
     bindings: ['ctrl+shift+e']
@@ -234,9 +227,7 @@ keybindings:
     bindings: ['ctrl+alt+shift+c']
   - commands: ['move --workspace 9-spotify', 'focus --workspace 9-spotify']
     bindings: ['ctrl+alt+shift+s']
-  - commands: ['move --workspace 10-discord', 'focus --workspace 10-discord']
-    bindings: ['ctrl+alt+shift+x']
-  - commands: ['move --workspace 11-telegram', 'focus --workspace 11-telegram']
+  - commands: ['move --workspace 10-comm', 'focus --workspace 10-comm']
     bindings: ['ctrl+alt+shift+m']
   - commands: ['move --workspace 12-eve', 'focus --workspace 12-eve']
     bindings: ['ctrl+alt+shift+e']
