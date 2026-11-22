@@ -118,6 +118,11 @@ $^Left::SignalSlots("GlazeWmZenPrev")
 $^Right::SignalSlots("GlazeWmZenNext")
 #HotIf
 
+#HotIf SlotSpace("GlazeWmCommSpace")
+$^Left::SignalSlots("GlazeWmCommPrev")
+$^Right::SignalSlots("GlazeWmCommNext")
+#HotIf
+
 SlotSpace(name) {
     event := DllCall("OpenEventW", "uint", 0x00100000, "int", 0, "str", name, "ptr")
     if (!event)

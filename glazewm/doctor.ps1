@@ -61,6 +61,13 @@ $zenProc = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorA
     Where-Object { $_.CommandLine -like '*zen.ps1*' }
 $rows += [PSCustomObject]@{ Check = 'zen daemon'; Value = $(if ($zenProc) { "running, pid $($zenProc.ProcessId -join ',')" } else { 'not running' }); Ok = [bool]$zenProc }
 
+$runComm = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).'GlazeWM Comm'
+$rows += [PSCustomObject]@{ Check = 'Run\GlazeWM Comm'; Value = $(if ($runComm) { 'present' } else { 'absent' }); Ok = [bool]$runComm }
+
+$commProc = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*comm.ps1*' }
+$rows += [PSCustomObject]@{ Check = 'comm daemon'; Value = $(if ($commProc) { "running, pid $($commProc.ProcessId -join ',')" } else { 'not running' }); Ok = [bool]$commProc }
+
 $lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\no-start-menu.lnk"
 $rows += [PSCustomObject]@{ Check = 'old Startup shortcut'; Value = $(if (Test-Path -LiteralPath $lnk) { 'present' } else { 'absent' }); Ok = (-not (Test-Path -LiteralPath $lnk)) }
 
