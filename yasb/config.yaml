@@ -10,8 +10,7 @@ bars:
     enabled: true
     style: "adaptive"
     style_adaptive_exclude:
-    - eve_slots
-    - zen_slots
+    - slots
     screens:
     - '*'
     class_name: yasb-bar
@@ -49,8 +48,7 @@ bars:
       - media
       - language
       right:
-      - eve_slots
-      - zen_slots
+      - slots
       - workspace_menu
       - lines
       - systray
@@ -91,28 +89,15 @@ widgets:
       class_name: "separator-widget"
       callbacks:
         on_left: "do_nothing"
-  eve_slots:
+  slots:
     type: "yasb.custom.CustomWidget"
     options:
       label: "{data}"
       label_alt: "{data}"
-      class_name: "eve-slots"
+      class_name: "slots"
       exec_options:
-        run_cmd: 'type C:\Users\Alex\.glzr\glazewm\eve-slots.txt'
-        run_interval: 400
-        return_format: "string"
-        hide_empty: true
-      callbacks:
-        on_left: "do_nothing"
-  zen_slots:
-    type: "yasb.custom.CustomWidget"
-    options:
-      label: "{data}"
-      label_alt: "{data}"
-      class_name: "zen-slots"
-      exec_options:
-        run_cmd: 'type C:\Users\Alex\.glzr\glazewm\zen-slots.txt'
-        run_interval: 400
+        run_cmd: 'type C:\Users\Alex\.glzr\glazewm\eve-slots.txt C:\Users\Alex\.glzr\glazewm\zen-slots.txt C:\Users\Alex\.glzr\glazewm\comm-slots.txt 2>nul'
+        run_interval: 100
         return_format: "string"
         hide_empty: true
       callbacks:
