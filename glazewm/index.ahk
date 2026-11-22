@@ -109,18 +109,18 @@ LCtrl & Tab::AltTab
 #HotIf
 
 #HotIf SlotSpace("GlazeWmEveSpace")
-$^Left::SignalSlots("GlazeWmEvePrev")
-$^Right::SignalSlots("GlazeWmEveNext")
+$Left::SignalSlots("GlazeWmEvePrev")
+$Right::SignalSlots("GlazeWmEveNext")
 #HotIf
 
 #HotIf SlotSpace("GlazeWmZenSpace")
-$^Left::SignalSlots("GlazeWmZenPrev")
-$^Right::SignalSlots("GlazeWmZenNext")
+$Left::SignalSlots("GlazeWmZenPrev")
+$Right::SignalSlots("GlazeWmZenNext")
 #HotIf
 
 #HotIf SlotSpace("GlazeWmCommSpace")
-$^Left::SignalSlots("GlazeWmCommPrev")
-$^Right::SignalSlots("GlazeWmCommNext")
+$Left::SignalSlots("GlazeWmCommPrev")
+$Right::SignalSlots("GlazeWmCommNext")
 #HotIf
 
 SlotSpace(name) {
