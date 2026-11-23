@@ -108,20 +108,38 @@ LCtrl & Tab::AltTab
 <#+l::HerdrNav("pane right")
 #HotIf
 
-#HotIf SlotSpace("GlazeWmEveSpace")
+#HotIf SlotKeysOn() && SlotSpace("GlazeWmEveSpace")
 $Left::SignalSlots("GlazeWmEvePrev")
 $Right::SignalSlots("GlazeWmEveNext")
 #HotIf
 
-#HotIf SlotSpace("GlazeWmZenSpace")
+#HotIf SlotKeysOn() && SlotSpace("GlazeWmZenSpace")
 $Left::SignalSlots("GlazeWmZenPrev")
 $Right::SignalSlots("GlazeWmZenNext")
 #HotIf
 
-#HotIf SlotSpace("GlazeWmCommSpace")
+#HotIf SlotKeysOn() && SlotSpace("GlazeWmCommSpace")
 $Left::SignalSlots("GlazeWmCommPrev")
 $Right::SignalSlots("GlazeWmCommNext")
 #HotIf
+
+<#Up::SetSlotKeys(true)
+<#Down::SetSlotKeys(false)
+
+SlotKeys() {
+    static handle := DllCall("CreateEventW", "ptr", 0, "int", 1, "int", 1, "str", "GlazeWmSlotKeys", "ptr")
+    return handle
+}
+
+SlotKeysOn() {
+    return DllCall("WaitForSingleObject", "ptr", SlotKeys(), "uint", 0) = 0
+}
+
+SetSlotKeys(on) {
+    DllCall(on ? "SetEvent" : "ResetEvent", "ptr", SlotKeys())
+    for name in ["GlazeWmEveRedraw", "GlazeWmZenRedraw", "GlazeWmCommRedraw"]
+        SignalSlots(name)
+}
 
 SlotSpace(name) {
     event := DllCall("OpenEventW", "uint", 0x00100000, "int", 0, "str", name, "ptr")

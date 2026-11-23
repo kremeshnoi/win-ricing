@@ -5,6 +5,7 @@ $endpoint = 'ws://localhost:6123'
 $zenWorkspace = '4-browser'
 $activeColor = '#e5e7eb'
 $idleColor = '#6b6b70'
+$offColor = '#3f3f46'
 $timeout = 3000
 $heartbeat = 5000
 
@@ -14,6 +15,8 @@ if (-not $mutex.WaitOne(0)) { exit }
 $nextSignal = New-Object System.Threading.Semaphore(0, 64, 'GlazeWmZenNext')
 $prevSignal = New-Object System.Threading.Semaphore(0, 64, 'GlazeWmZenPrev')
 $spaceSignal = New-Object System.Threading.EventWaitHandle($false, 'ManualReset', 'GlazeWmZenSpace')
+$redrawSignal = New-Object System.Threading.Semaphore(0, 64, 'GlazeWmZenRedraw')
+$keysSignal = New-Object System.Threading.EventWaitHandle($true, 'ManualReset', 'GlazeWmSlotKeys')
 
 $slots = @{}
 $titles = @{}
@@ -128,8 +131,9 @@ function Write-State {
         Write-File $slotsPath ''
         return
     }
+    $keys = $keysSignal.WaitOne(0)
     $parts = foreach ($id in $ids) {
-        $color = if ($id -eq $script:active) { $activeColor } else { $idleColor }
+        $color = if (-not $keys) { $offColor } elseif ($id -eq $script:active) { $activeColor } else { $idleColor }
         '<span style="color:' + $color + '">' + $script:slots[$id] + '</span>'
     }
     Write-File $slotsPath ($parts -join '&nbsp;&nbsp;&nbsp;')
@@ -237,7 +241,7 @@ while ($true) {
         }
     }
 
-    $handles = [Threading.WaitHandle[]]@($nextSignal, $prevSignal, ([IAsyncResult]$receive).AsyncWaitHandle)
+    $handles = [Threading.WaitHandle[]]@($nextSignal, $prevSignal, ([IAsyncResult]$receive).AsyncWaitHandle, $redrawSignal)
     $wait = if ($settle) { 250 } else { $heartbeat }
     $settle = $false
     $index = [Threading.WaitHandle]::WaitAny($handles, $wait)
@@ -252,6 +256,7 @@ while ($true) {
                 $receive = Start-Receive
                 if ($result.EndOfMessage) { Sync; $settle = $true }
             }
+            3 { Write-State }
             default { Sync }
         }
     }
