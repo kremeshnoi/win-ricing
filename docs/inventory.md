@@ -7,7 +7,7 @@
 | File | Deployed to | Read by | Purpose |
 |---|---|---|---|
 | `config.yaml` | `%G%\config.yaml` | GlazeWM | workspaces, window rules, keybindings |
-| `index.ahk` | `%G%\index.ahk` | AutoHotkey, `\win-ricing\autohotkey` task, elevated | lone Win press does not open Start, layout switch on `alt+space`, window switcher on `ctrl+tab`, tab switch on `alt+tab` in Zen, herdr navigation in the terminal, EVE, Zen and comm slot keys |
+| `index.ahk` | `%G%\index.ahk` | AutoHotkey, `\win-ricing\autohotkey` task, elevated | lone Win press does not open Start, layout switch on `alt+space`, window switcher on `ctrl+tab`, tab switch on `alt+tab` in Zen, herdr navigation in the terminal, EVE, Zen and comm slot keys, their on / off switch on `lwin+up` and `lwin+down` |
 | `workspaces.ahk`, `workspaces.vbs` | `%G%\` | YASB workspace widget on click | workspace menu under the cursor |
 | `kill-workspace.ps1`, `kill-workspace.vbs` | `%G%\` | GlazeWM `ctrl+shift+q` | closes every window of the workspace and kills the processes behind them |
 | `eve.ps1`, `eve.vbs` | `%G%\` | `Run\GlazeWM Eve` at logon | keeps EVE clients in slots on `12-eve`; writes `workspace.txt`, `workspaces.txt` and `eve-slots.txt` for YASB and the workspace menu |

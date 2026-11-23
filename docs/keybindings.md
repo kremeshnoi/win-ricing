@@ -20,6 +20,7 @@ Ctrl and Alt are swapped in the Wooting firmware, so the key next to the space b
 | `alt+tab` | Windows window switcher; in Zen next tab, `alt+shift+tab` previous |
 | `alt+space` | keyboard layout |
 | `left`, `right` on `eve`, `browser` and `comm` | previous / next EVE, Zen or comm slot through `index.ahk`, [ADR 0006](adr/0006-comm-slots-on-bare-arrows.md) |
+| `lwin+up`, `lwin+down` | turn the slot arrows on / off through `index.ahk`, dim slots while off, [ADR 0007](adr/0007-slot-keys-toggle.md) |
 
 The full list with every key is in `glazewm/keymap.html`.
 

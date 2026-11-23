@@ -10,6 +10,7 @@ One file per decision: what was decided, why, and what it costs. An accepted rec
 | [0004](0004-mac-like-modifiers.md) | Modifiers behave like on the Mac | accepted |
 | [0005](0005-zen-slots.md) | Zen windows live in slots like EVE clients | accepted |
 | [0006](0006-comm-slots-on-bare-arrows.md) | Messengers share one slotted workspace; slots switch on bare arrows | accepted |
+| [0007](0007-slot-keys-toggle.md) | Slot arrows can be turned off | accepted |
 
 ## Template
 
