@@ -137,7 +137,7 @@ function Get-OrderedIds {
 
 function Write-State {
     $ids = Get-OrderedIds
-    if ($ids.Count -eq 0 -or $script:workspace -ne $commWorkspace) {
+    if ($ids.Count -lt 2 -or $script:workspace -ne $commWorkspace) {
         Write-File $slotsPath ''
         return
     }

@@ -135,7 +135,7 @@ function Write-State {
     Write-File $workspacePath $script:workspaceLabel
     Write-File $workspacesPath ((@($script:workspace) + $script:populated) -join "`n")
     $ids = Get-OrderedIds
-    if ($ids.Count -eq 0 -or $script:workspace -ne $eveWorkspace) {
+    if ($ids.Count -lt 2 -or $script:workspace -ne $eveWorkspace) {
         Write-File $slotsPath ''
         return
     }
