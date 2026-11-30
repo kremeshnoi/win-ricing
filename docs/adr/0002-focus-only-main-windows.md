@@ -14,7 +14,7 @@ Each app has two rules on `manage`:
 - `move --workspace X` for every window of the process;
 - `focus --workspace X` only when the window class is the main window's: `MozillaWindowClass` for Zen, `^Qt\d+QWindowIcon$` for Telegram, `Chrome_WidgetWin_1` for the Electron apps, `CASCADIA_HOSTING_WINDOW_CLASS` or `Optimum.Window.*` for terminals. Discord also excludes titles matching `updater`.
 
-EVE switches only on its game window, `trinityWindow`. System windows and Docker switch on any window except a standard dialog (`#32770`). The catch-all `14-misc` never switches: a game client opening in the background pulled focus there. Their process matchers are YAML anchors, so the `focus` rule reuses the `move` rule's list.
+EVE switches only on its game window, `trinityWindow`. System windows switch on any window except a standard dialog (`#32770`). The catch-all `14-misc` never switches: a game client opening in the background pulled focus there. Their process matchers are YAML anchors, so the `focus` rule reuses the `move` rule's list.
 
 ## Consequences
 
