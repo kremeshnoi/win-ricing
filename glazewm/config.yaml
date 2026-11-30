@@ -67,8 +67,6 @@ workspaces:
     display_name: 'browser'
   - name: '6-obsidian'
     display_name: 'obsidian'
-  - name: '7-docker'
-    display_name: 'docker'
   - name: '9-spotify'
     display_name: 'spotify'
   - name: '10-comm'
@@ -159,20 +157,11 @@ window_rules:
     match:
       - window_process: *system
         window_class: { not_equals: '#32770' }
-  - commands: ['move --workspace 7-docker']
-    on: ['manage']
-    match:
-      - window_process: &docker { regex: '(?i)^docker desktop$' }
-  - commands: ['focus --workspace 7-docker']
-    on: ['manage']
-    match:
-      - window_process: *docker
-        window_class: { not_equals: '#32770' }
 
   - commands: ['move --workspace 14-misc']
     on: ['manage']
     match:
-      - window_process: &misc { not_regex: '(?i)^(windowsterminal|optimum|zen|obsidian|telegram|discord|signal|whatsapp|whatsapp\.root|spotify|exefile|systemsettings|taskmgr|mmc|regedit|resmon|msinfo32|docker desktop|zebar|snippingtool|screenclippinghost|screensketch|textinputhost|shellexperiencehost|searchhost|searchapp|startmenuexperiencehost|lockapp)$' }
+      - window_process: &misc { not_regex: '(?i)^(windowsterminal|optimum|zen|obsidian|telegram|discord|signal|whatsapp|whatsapp\.root|spotify|exefile|systemsettings|taskmgr|mmc|regedit|resmon|msinfo32|zebar|snippingtool|screenclippinghost|screensketch|textinputhost|shellexperiencehost|searchhost|searchapp|startmenuexperiencehost|lockapp)$' }
 
 binding_modes:
   - name: 'resize'
@@ -200,8 +189,6 @@ keybindings:
     bindings: ['ctrl+shift+b']
   - commands: ['focus --workspace 6-obsidian']
     bindings: ['ctrl+shift+n']
-  - commands: ['focus --workspace 7-docker']
-    bindings: ['ctrl+shift+c']
   - commands: ['focus --workspace 9-spotify']
     bindings: ['ctrl+shift+s']
   - commands: ['focus --workspace 10-comm']
@@ -223,8 +210,6 @@ keybindings:
     bindings: ['ctrl+alt+shift+b']
   - commands: ['move --workspace 6-obsidian', 'focus --workspace 6-obsidian']
     bindings: ['ctrl+alt+shift+n']
-  - commands: ['move --workspace 7-docker', 'focus --workspace 7-docker']
-    bindings: ['ctrl+alt+shift+c']
   - commands: ['move --workspace 9-spotify', 'focus --workspace 9-spotify']
     bindings: ['ctrl+alt+shift+s']
   - commands: ['move --workspace 10-comm', 'focus --workspace 10-comm']
