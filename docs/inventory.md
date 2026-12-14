@@ -13,6 +13,7 @@
 | `eve.ps1`, `eve.vbs` | `%G%\` | `Run\GlazeWM Eve` at logon | keeps EVE clients in slots on `12-eve`; writes `workspace.txt`, `workspaces.txt` and `eve-slots.txt` for YASB and the workspace menu |
 | `zen.ps1`, `zen.vbs` | `%G%\` | `Run\GlazeWM Zen` at logon | keeps Zen windows in full-size slots on `4-browser`; writes `zen-slots.txt` for YASB |
 | `comm.ps1`, `comm.vbs` | `%G%\` | `Run\GlazeWM Comm` at logon | keeps Telegram, Discord, Signal and WhatsApp main windows in full-size slots on `10-comm`; writes `comm-slots.txt` for YASB |
+| `watchdog.ps1`, `watchdog.vbs` | `%G%\` | `Run\GlazeWM Watchdog` at logon | every 20 s presses `f24` and checks through the CLI that GlazeWM entered the `watchdog` binding mode; restarts GlazeWM when Windows has dropped its keyboard hook |
 | `install-autostart.ps1` | run from the repo | by hand, as administrator | registers the AutoHotkey task and the `Run` keys, removes stale ones |
 | `doctor.ps1` | run from the repo | `install-autostart.ps1`, by hand | checks the autostart entries and daemons |
 | `keymap.html` | Docker image | `Dockerfile` | printable keymap |
@@ -35,6 +36,7 @@
 | `Run\GlazeWM Eve` | `eve.vbs` |
 | `Run\GlazeWM Zen` | `zen.vbs` |
 | `Run\GlazeWM Comm` | `comm.vbs` |
+| `Run\GlazeWM Watchdog` | `watchdog.vbs` |
 
 ## Removed
 
