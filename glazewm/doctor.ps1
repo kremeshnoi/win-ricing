@@ -68,6 +68,13 @@ $commProc = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -Error
     Where-Object { $_.CommandLine -like '*comm.ps1*' }
 $rows += [PSCustomObject]@{ Check = 'comm daemon'; Value = $(if ($commProc) { "running, pid $($commProc.ProcessId -join ',')" } else { 'not running' }); Ok = [bool]$commProc }
 
+$runWatchdog = (Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue).'GlazeWM Watchdog'
+$rows += [PSCustomObject]@{ Check = 'Run\GlazeWM Watchdog'; Value = $(if ($runWatchdog) { 'present' } else { 'absent' }); Ok = [bool]$runWatchdog }
+
+$watchdogProc = Get-CimInstance Win32_Process -Filter "Name='powershell.exe'" -ErrorAction SilentlyContinue |
+    Where-Object { $_.CommandLine -like '*watchdog.ps1*' }
+$rows += [PSCustomObject]@{ Check = 'watchdog daemon'; Value = $(if ($watchdogProc) { "running, pid $($watchdogProc.ProcessId -join ',')" } else { 'not running' }); Ok = [bool]$watchdogProc }
+
 $lnk = "$env:APPDATA\Microsoft\Windows\Start Menu\Programs\Startup\no-start-menu.lnk"
 $rows += [PSCustomObject]@{ Check = 'old Startup shortcut'; Value = $(if (Test-Path -LiteralPath $lnk) { 'present' } else { 'absent' }); Ok = (-not (Test-Path -LiteralPath $lnk)) }
 

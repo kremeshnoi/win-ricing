@@ -177,8 +177,14 @@ binding_modes:
         bindings: ['ctrl+alt+down']
       - commands: ['wm-disable-binding-mode --name resize']
         bindings: ['escape']
+  - name: 'watchdog'
+    keybindings:
+      - commands: ['wm-disable-binding-mode --name watchdog']
+        bindings: ['f24']
 
 keybindings:
+  - commands: ['wm-enable-binding-mode --name watchdog']
+    bindings: ['f24']
   - commands: ['focus --workspace 1-desktop']
     bindings: ['ctrl+shift+0']
   - commands: ['focus --workspace 2-system']
